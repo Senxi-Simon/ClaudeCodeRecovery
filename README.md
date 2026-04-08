@@ -200,6 +200,71 @@ bun run build
 bun run dist/cli.js //help
 ```
 
+## API 配置
+
+### 获取 API Key
+
+1. 访问 [Anthropic Console](https://console.anthropic.com/)
+2. 登录或注册账号
+3. 进入 **API Keys** 页面
+4. 点击 **Create Key** 创建新密钥
+5. 复制生成的 Key（以 `sk-ant-` 开头）
+
+### 配置方式
+
+**方式一：创建 .env 文件（推荐）**
+
+```bash
+# 进入项目目录
+cd ClaudeCodeRecovery
+
+# 复制配置模板
+copy .env.example .env
+
+# 编辑 .env 文件
+```
+
+编辑 `.env` 文件：
+```
+ANTHROPIC_API_KEY=sk-ant-api03-你的Key粘贴这里
+```
+
+**方式二：设置环境变量**
+
+```bash
+# Windows PowerShell
+$env:ANTHROPIC_API_KEY="sk-ant-api03-xxxxx"
+
+# Linux/Mac (Git Bash)
+export ANTHROPIC_API_KEY="sk-ant-api03-xxxxx"
+```
+
+### 可选配置项
+
+`.env` 文件中可以配置以下选项：
+
+| 配置项 | 说明 | 默认值 |
+|--------|------|--------|
+| `ANTHROPIC_API_KEY` | Anthropic API 密钥（必需） | - |
+| `DEFAULT_MODEL` | 默认AI模型 | claude-sonnet-4-6 |
+| `LANGUAGE` | 界面语言 | zh-CN |
+| `THEME` | 主题颜色 | dark |
+
+### 模型选择
+
+可用模型：
+- `claude-opus-4-6` - 最智能，速度较慢
+- `claude-sonnet-4-6` - 平衡之选（默认）
+- `claude-haiku-4-5` - 响应最快
+
+切换命令：`/model claude-opus-4-6`
+
+### ⚠️ 注意事项
+
+- API Key 就像密码，请勿泄露给他人
+- `.env` 文件已被 `.gitignore` 忽略，不会提交到 GitHub
+- 免费账号有额度限制，详见 [Anthropic 定价](https://www.anthropic.com/pricing)
+
 ## 测试
 
 ```bash
