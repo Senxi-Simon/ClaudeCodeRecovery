@@ -11,21 +11,55 @@ Claude Code Recovery 是一个旨在还原 Claude Code 2.1.88 CLI 程序的项�
 - **版本**: 2.1.88
 - **语言**: TypeScript
 - **架构**: React + Ink + Bun
-- **状态**: 🚀 开发中 (核心架构还原 98%)
+- **状态**: ✅ 核心架构还原 99%
 
 ## 快速开始
 
+### 交互模式（推荐）
+
+交互模式可以连续输入命令，类似真实终端：
+
+```bash
+# 进入项目目录
+cd ClaudeCodeRecovery
+
+# 安装依赖
+bun install
+
+# 运行交互模式
+bun run src/entrypoints/interactive-cli.tsx
+```
+
+交互模式示例：
+```
+> /help           # 查看所有命令
+> /docker ps      # 查看Docker容器
+> /db status      # 查看数据库状态
+> /exit           # 退出
+```
+
+### 单命令模式
+
+直接执行单个命令并退出：
+
 ```bash
 # 查看版本
-bun run dist/cli.js --version
+bun run src/entrypoints/cli.tsx //version
 
 # 查看帮助
-bun run dist/cli.js //help
+bun run src/entrypoints/cli.tsx //help
 
-# 运行命令
-bun run dist/cli.js //version
-bun run dist/cli.js //status
-bun run dist/cli.js //model
+# 运行其他命令
+bun run src/entrypoints/cli.tsx //docker ps
+bun run src/entrypoints/cli.tsx //db status
+bun run src/entrypoints/cli.tsx //git status
+```
+
+### 构建发布版本
+
+```bash
+bun run build
+bun run dist/cli.js //help
 ```
 
 ## 已实现命令 (81个)
@@ -135,14 +169,34 @@ bun run dist/cli.js //model
 
 ## 安装与运行
 
+### 前置要求
+
+- [Bun](https://bun.sh) - JavaScript运行时
+
+### 安装步骤
+
 ```bash
+# 克隆仓库
+git clone https://github.com/Senxi-Simon/ClaudeCodeRecovery.git
+
+# 进入目录
+cd ClaudeCodeRecovery
+
 # 安装依赖
 bun install
+```
 
-# 构建项目
+### 运行方式
+
+```bash
+# 交互模式（推荐）- 可以连续输入命令
+bun run src/entrypoints/interactive-cli.tsx
+
+# 单命令模式 - 执行后自动退出
+bun run src/entrypoints/cli.tsx //help
+
+# 构建后运行
 bun run build
-
-# 运行CLI
 bun run dist/cli.js //help
 ```
 
@@ -212,4 +266,4 @@ src/
 
 ## 许可证
 
-[待确定]
+MIT License - 详见 [LICENSE.md](LICENSE.md)
